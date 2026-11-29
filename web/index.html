@@ -129,7 +129,7 @@
 </div>
   <div style="color:#e7bd62;font-size:20px;font-weight:900">FLAME 👑</div>
   <div style="font-size:13px;margin:7px">Йо, император! Рад тебя видеть!</div>
-  <div style="color:#e7bd62;font-weight:800">🔥 ТВОЯ СЕРИЯ: 1 ДЕНЬ</div>
+  <div id="flame-title" style="color:#e7bd62;font-size:20px;font-weight:900">FLAME 👑</div>
   <div style="color:#b9ad93;font-size:11px;margin-top:6px">Возвращайся каждый день — я стану сильнее!</div>
 </div><div class="tapbox"><button class="coin" id="tap">KME</button><div class="sub">Нажимай, чтобы зарабатывать KME</div></div>
 <div class="tabs"><button class="tab active" data-tab="biz">Бизнес</button><button class="tab" data-tab="world">Миры</button><button class="tab" data-tab="up">Развитие</button></div>
@@ -143,10 +143,30 @@ const items=[["cafe","☕",500,"city","Кофейня","city",2],["shop","🛍�
 const fmt=n=>Math.floor(n).toLocaleString(lang==="ru"?"ru-RU":"en-US"),cost=(v,n)=>Math.floor(v*1.65**n),$=id=>document.getElementById(id);
 function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",1800)}
 function rank(){let n=S.level||1;return n>=50?"Император":n>=35?"Король бизнеса":n>=20?"Магнат":n>=10?"Миллионер":n>=5?"Предприниматель":"Новичок"}
+  function updateFlame(){
+  const n = S.level || 1;
+  const title = $("flame-title");
+
+  if(!title) return;
+
+  if(n >= 20){
+    title.textContent = "FLAME — ОГНЕННЫЙ ИМПЕРАТОР 👑🔥";
+    title.style.filter = "drop-shadow(0 0 15px #ff8a00)";
+  } else if(n >= 10){
+    title.textContent = "FLAME — ПОВЕЛИТЕЛЬ ОГНЯ 🔥";
+    title.style.filter = "drop-shadow(0 0 10px #ff8a00)";
+  } else if(n >= 5){
+    title.textContent = "FLAME — ОГНЕННЫЙ КОРОЛЬ 👑";
+    title.style.filter = "drop-shadow(0 0 7px #ff8a00)";
+  } else {
+    title.textContent = "FLAME 👑";
+    title.style.filter = "none";
+  }
+}
 function passive(){return items.reduce((v,x)=>v+(S.businesses?.[x[0]]||0)*x[6],0)*(1+(S.upgrades?.income||0)*.25)}
 async function api(path,data){let r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,initData})});let j=await r.json();if(!r.ok)throw Error(j.detail||"Ошибка");return j}
 async function act(action,key=""){try{S=await api("/api/action",{action,key});render();tg?.HapticFeedback?.notificationOccurred("success")}catch(e){toast(e.message)}}
-function render(){
+function render(){updateFlame();
 $("balance").textContent=fmt(S.balance);$("energy").textContent=fmt(S.energy)+" / "+fmt(S.max_energy);$("income").textContent=fmt(passive())+" KME";$("rank").textContent=rank()+" · Ур. "+S.level;$("xp").textContent=fmt(S.xp);$("need").textContent=S.level*250;$("xpbar").style.width=Math.min(100,S.xp/(S.level*250)*100)+"%";$("tap").disabled=S.energy<1;
 for(let id of ["city","island","palace"])$(id).innerHTML="";
 items.forEach(([id,em,base,region,desc,unused,rate])=>{let n=S.businesses?.[id]||0,el=document.createElement("div");el.className="tile";el.innerHTML=`<div class="emoji">${em}</div><b>${desc}</b><small>${desc} · +${rate} KME за действие<br>Куплено: ${n}</small><button ${S.unlocked?.includes(region)?"":"disabled"}>Купить · ${fmt(cost(base,n))} KME</button>`;el.querySelector("button").onclick=()=>act("buy",id);$(region).appendChild(el)});

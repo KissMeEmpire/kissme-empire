@@ -112,6 +112,29 @@
   display:inline-block;
   font-size:35px;
   animation:crownMove 1.5s ease-in-out infinite;
+}.tabs{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  gap:5px;
+  padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(8,8,8,.96);
+  border-top:1px solid #c99b32;
+  box-shadow:0 -5px 25px rgba(201,155,50,.2);
+}
+.tabs .tab{
+  flex:1;
+  min-width:0;
+  padding:13px 3px;
+  font-size:12px;
+}
+body{
+  padding-bottom:100px;
 }</style></head><body><div class="wrap">
 <div class="top"><div class="brand">👑 KISSME EMPIRE</div><button class="lang" id="lang">RU / EN</button></div>
 <div class="hero"><div class="eyebrow">ТВОЯ ИМПЕРИЯ</div><div class="level" id="rank">Новичок · Ур. 1</div><div class="sub">Построй империю с нуля</div><div class="balance"><span id="balance">1 000</span> <small>KME</small></div><div class="sub">Опыт: <span id="xp">0</span> / <span id="need">250</span></div><div class="bar"><span id="xpbar"></span></div></div>

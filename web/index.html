@@ -133,6 +133,22 @@
   padding:13px 3px;
   font-size:12px;
 }
+  .tap-nav{
+  flex:1.2;
+  min-width:0;
+  height:58px;
+  border:2px solid #ffe19a;
+  border-radius:18px;
+  background:linear-gradient(145deg,#ffe9a3,#c18b24);
+  color:#211400;
+  font-size:13px;
+  font-weight:1000;
+  box-shadow:0 0 18px rgba(255,190,50,.65);
+  transform:translateY(-9px);
+}
+.tap-nav:disabled{
+  opacity:.5;
+}
 body{
   padding-bottom:100px;
 }</style></head><body><div class="wrap">
@@ -155,8 +171,14 @@ body{
   <div style="font-size:13px;margin:7px">Йо, император! Рад тебя видеть!</div>
   <div id="flame-title" style="color:#e7bd62;font-size:20px;font-weight:900">FLAME 👑</div>
   <div style="color:#b9ad93;font-size:11px;margin-top:6px">Возвращайся каждый день — я стану сильнее!</div>
-</div><div class="tapbox"><button class="coin" id="tap">KME</button><div class="sub">Нажимай, чтобы зарабатывать KME</div></div>
-<div class="tabs"><button class="tab active" data-tab="biz">Бизнес</button><button class="tab" data-tab="world">Миры</button><button class="tab" data-tab="up">Развитие</button><button class="tab" data-tab="castle">Золотой замок 🏰</button></div>
+
+<div class="tabs">
+<button class="tab active" data-tab="biz">💼 Бизнес</button>
+<button class="tab" data-tab="world">🌍 Миры</button>
+<button class="tap-nav" id="tap">🪙 ТАП</button>
+<button class="tab" data-tab="up">📈 Развитие</button>
+<button class="tab" data-tab="castle">🏰 Замок</button>
+</div>
 <section id="biz"><div class="section">🌆 Бизнес города</div><div class="grid" id="city"></div><div class="section">🏝️ Бизнес островов</div><div class="grid" id="island"></div><div class="section">👑 Императорские владения</div><div class="grid" id="palace"></div></section>
 <section id="world" class="hidden"><div class="section">Открой новые миры</div><div class="grid" id="worlds"></div></section>
 <section id="up" class="hidden"><div class="section">Улучшения империи</div><div class="grid" id="upgrades"></div><div class="section">🎁 Ежедневная награда</div><div class="panel">Забери 1 500 KME и 50 опыта раз в сутки.<button class="action" id="daily">Получить награду</button></div></section>
